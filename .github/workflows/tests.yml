@@ -1,0 +1,46 @@
+name: tests
+
+# Runs the full test suite and the offline pipeline demo on every push and
+# pull request. The suite is entirely offline: it uses synthetic fixtures
+# and fake download sessions, so no market data and no network are needed
+# (raw data never enters the repository). That is what makes the green
+# badge meaningful, it proves the math and the plumbing, not a data mirror.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:        # allow manual runs from the Actions tab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run the test suite
+        run: pytest -q
+
+      - name: Run the offline pipeline demo
+        # Proves the end-to-end pipeline (panel -> vol target -> map ->
+        # numbers.tex + figures) runs on a clean machine, not just the
+        # unit tests. Synthetic data, no network.
+        run: python run.py --demo --nboot 60

@@ -1,0 +1,116 @@
+% ============================================================
+% ATUALIZACAO COM NUMEROS REAIS (rodada de 2026-07)
+% ============================================================
+% Cole estes blocos por cima dos placeholders correspondentes no seu
+% atlas.tex. Sao as unicas passagens que mudam agora que o pipeline
+% rodou com dados reais. Os numeros vem de out/numbers.tex; o pipeline
+% os emite, entao no PDF final eles entram por \input{numbers} e voce
+% nunca digita um numero a mao. Os valores abaixo sao so para conferencia
+% visual e para escrever a prosa ao redor.
+%
+% Resultado da rodada (amostra 2001-2026, 6065 dias, 12 estrategias):
+%   delta-dagger (short-vol vs momentum) = 0.83   -> \DeltaDaggerMain
+%   fracao cinza |Theta_ind|/|Theta|     = 87%     -> \GrayShare
+%   par da manchete: US short-vol vs US momentum   -> \StratJ / \StratK
+%   sujeito mediano elicitado: delta ~ 0.61        -> \DeltaTK
+% ============================================================
+
+
+% ===== numbers.tex QUE O PIPELINE EMITE (referencia) =====
+% O arquivo real e gerado por pipeline.py. Ele contem, nesta rodada:
+%
+%   \newcommand{\DeltaDaggerMain}{0.83}
+%   \newcommand{\GrayShare}{87\%}
+%   \newcommand{\StratJ}{short volatility}
+%   \newcommand{\StratK}{momentum}
+%   \newcommand{\DeltaTK}{0.61}
+%   \newcommand{\SampleStart}{2001}
+%   \newcommand{\SampleEnd}{2026}
+%
+% NOTA: o pipeline hoje emite \StratJ como "US_SHORTVOL" e \StratK como
+% "US_MOM" (os nomes das colunas). Para a prosa do paper, ou (a) troque
+% os rotulos no pipeline para "short volatility" e "momentum", ou (b)
+% defina no preambulo, depois do \input{numbers}, um alias legivel:
+%   \renewcommand{\StratJ}{short volatility}
+%   \renewcommand{\StratK}{momentum}
+% A opcao (a) e mais limpa. Faca no dicionario de rotulos do save/emit.
+
+
+% ===== ABSTRACT (ultima frase, versao com o resultado real) =====
+% Substitui a frase de fecho do abstract. O sinal e "above", porque
+% delta-dagger = 0.83 > 0.61 (a inversao ja ocorreu para o mediano).
+
+Holding $(\alpha, \lambda)$ at the Tversky and Kahneman estimates, the
+ranking between \StratJ{} and \StratK{} reverses at
+$\delta^{\dagger} = \DeltaDaggerMain$, above the experimentally elicited
+range around $\DeltaTK$: for the median subject the Sharpe ordering of
+the two is already inverted. Under familywise error control, \GrayShare{}
+of the map is statistically undecided.
+
+
+% ===== 1 INTRODUCTION, paragrafo dos tres numeros (versao real) =====
+% Substitui o paragrafo "Three numbers summarize the results." O terceiro
+% ponto (EUA vs Brasil) fica qualitativo ate voce fechar a Secao 6.3.
+
+Three numbers summarize the results. Fixing $(\alpha, \lambda)$ at the
+\citet{tversky1992} estimates, the ranking between \StratJ{} and
+\StratK{} reverses at $\delta^{\dagger} = \DeltaDaggerMain$, above
+elicited estimates concentrated around $\DeltaTK$: the two strategies
+have similar Sharpe ratios, short volatility slightly higher, yet a
+subject who overweights tails as the median experimental subject does
+prefers momentum, because the crash tail of the short-volatility strategy
+is precisely what probability weighting magnifies. Under familywise error
+control, \GrayShare{} of the map is statistically undecided, so the
+coloured winners occupy a minority of the preference space and the
+Tversky and Kahneman point itself falls in the undecided region. And the
+same investor faces different maps in the United States and in Brazil:
+the shape of the return distribution, not the identity of the factor, is
+what the preference space prices.
+
+
+% ===== 5 DATA, nota sobre BR_SMB (nova; a melhor ilustracao da 3.2) =====
+% Adicione ao texto da Secao 5, logo apos apresentar a Tabela 3. Esta e a
+% frase que transforma o outlier do SMB brasileiro em evidencia a favor
+% do metodo. Os numeros (4.03 e 0.02) saem da Tabela 3; se quiser, emita-os
+% como macros tambem, mas aqui a mencao literal e aceitavel por serem dois
+% valores de uma linha da propria tabela.
+
+Table~\ref{tab:moments} reports two skewness columns: the third-moment
+skewness and a robust quantile skewness. Where they agree, the tail is
+well behaved; where they diverge, the sample skewness is tail-driven.
+The Brazilian size factor is the clean illustration: its third-moment
+skewness of $4.03$ collapses to $0.02$ under the robust measure, an
+artifact of a handful of extreme days that also drives its kurtosis above
+$100$. This is exactly the tail dominance of
+Section~\ref{sec:degeneracies}: an evaluation that leans on raw sample
+moments would let those few days determine the ranking, which is why the
+map is computed on Generalized Pareto tails and why the headline pair is
+selected by robust skewness rather than by the raw moment.
+
+
+% ===== 6.2 DISTANCE TO REVERSAL, frase de abertura (versao real) =====
+% Substitui a frase que reporta o resultado principal da Secao 6.2.
+
+For the headline pair, short volatility versus momentum, the reversal
+frontier is $\delta^{\dagger}_{jk} = \DeltaDaggerMain$
+(Definition~\ref{def:frontier}), above the elicited range around
+$\DeltaTK$. At the median experimental subject's weighting the ranking is
+already reversed: momentum is preferred to short volatility despite short
+volatility's higher Sharpe ratio. The reversal set is connected on the
+grid, so a single frontier separates the two regimes. Along $\lambda$ the
+frontier is the closed form of Equation~\eqref{eq:lambdastar}; only
+$\delta^{\dagger}$ requires the one-dimensional root search in $V$.
+
+
+% ===== 6.1 THE MAP, frase sobre a fracao cinza (versao real) =====
+% Adicione ou ajuste na Secao 6.1, ao apresentar a Figura 3.
+
+Under the \citet{romano2005} step-down at the $\Level$ level,
+$|\Theta_{\mathrm{ind}}|/|\Theta| = \GrayShare$ of the grid is
+undecided: no strategy is significantly ahead of all others there. The
+undecided region is not a thin boundary but the majority of the map, and
+it contains the \citet{tversky1992} estimate itself
+(Figure~\ref{fig:map}). The honest reading is that at the preferences the
+evidence actually points to, the data do not single out a winner; the
+decided region sits at low weighting curvature, near the no-weighting
+edge, where the map approaches the mean-variance ordering.

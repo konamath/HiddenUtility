@@ -1,0 +1,30 @@
+# Raw data never enters the repository; scripts fetch it and the manifest
+# freezes which bytes produced the paper. Commit data/manifest.json only.
+data/raw/
+!data/manifest.json
+
+# Generated artifacts
+out/
+_run_demo_check/
+_realrun/
+_fixtures/
+_demo_out*/
+
+# LaTeX build products
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.toc
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+_usbr_tmp/
+out_diag/
+_run_demo_check/

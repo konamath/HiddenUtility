@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "fetched_utc": "2026-07-19T07:17:14+00:00",
+      "filename": "F-F_Momentum_Factor_daily_CSV.zip",
+      "n_bytes": 89788,
+      "sha256": "f4237e2e36dffa13fd7823f55376316a94b5ac663af951dd9eaca8ed2c678bcf",
+      "source": "french"
+    },
+    {
+      "fetched_utc": "2026-07-19T07:17:13+00:00",
+      "filename": "F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+      "n_bytes": 149700,
+      "sha256": "bcf32ecc9e2bb20383784ac98891e42146a0091eec6ec77d3b5bf0d4e981e3f6",
+      "source": "french"
+    },
+    {
+      "fetched_utc": "2026-07-19T07:17:15+00:00",
+      "filename": "nefin_factors.csv",
+      "n_bytes": 879162,
+      "sha256": "da80260e1a67e6860a90db7b10a61964f9ebe209bf3234e3a8e0b11e91a5ec23",
+      "source": "nefin"
+    }
+  ],
+  "schema": "atlas-data-manifest/1",
+  "written_utc": "2026-07-19T07:17:15+00:00"
+}
