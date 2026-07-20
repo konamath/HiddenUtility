@@ -252,17 +252,19 @@ def save_figures(result: PipelineResult, outdir, *, lams, deltas) -> list[str]:
     winner[~inf.decided] = np.nan                     # undecided -> gray
     K = len(inf.names)
 
-    fig, ax = plt.subplots(figsize=(6.0, 4.5))
-    # A distinct color per strategy. tab10 only has 10 colors, which
-    # collides for panels of 11+ strategies (two factors sharing a hue);
-    # build a palette from tab20 (20 distinct colors) so every strategy is
-    # visually separable on the map.
-    if K <= 10:
-        base_colors = [plt.get_cmap("tab10")(i) for i in range(K)]
-    else:
-        base_colors = [plt.get_cmap("tab20")(i) for i in range(K)]
+    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    # A distinct, high-contrast color per strategy. tab10/tab20 either run
+    # out of colors (11+ strategies) or pair near-identical hues, so we use
+    # an explicit categorical palette chosen so no two colors are easily
+    # confused, even for 12 strategies. Colors cycle only past 12.
+    palette = [
+        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
+        "#9467bd", "#8c564b", "#e377c2", "#7f7f7f",
+        "#bcbd22", "#17becf", "#000000", "#ff1493",
+    ]
+    base_colors = [palette[i % len(palette)] for i in range(K)]
     cmap = ListedColormap(base_colors)
-    cmap.set_bad(color="0.85")                        # gray for NaN
+    cmap.set_bad(color="0.85")                        # gray for NaN (undecided)
 
     extent = [deltas[0], deltas[-1], lams[0], lams[-1]]
     ax.imshow(winner, origin="lower", aspect="auto", extent=extent,
