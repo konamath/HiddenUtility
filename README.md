@@ -2,9 +2,6 @@
 
 **An Atlas of the Preference Space for Factor Premia**
 
-<!-- Depois de criar o repositorio, troque USUARIO/REPO abaixo pelo seu, e o
-     badge fica verde automaticamente quando o CI passar. -->
-[![tests](https://github.com/USUARIO/REPO/actions/workflows/tests.yml/badge.svg)](https://github.com/USUARIO/REPO/actions/workflows/tests.yml)
 
 A Sharpe ratio ranks strategies only if you accept quadratic utility or
 Gaussian returns. Drop both and a performance table stops being a fact and
